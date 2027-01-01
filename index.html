@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183c38">
+<link rel="manifest" href="manifest.webmanifest">
+<style>*{box-sizing:border-box} :root{font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#203530;background:#f5f5ef;font-size:15px;--green:#22685c;--muted:#697970;--line:#dce3da}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;background:white;color:inherit;padding:9px 14px}button:hover{background:#e8f0e9}button:focus-visible,input:focus-visible{outline:3px solid #73a99b;outline-offset:2px}.shell{min-height:100vh;display:flex}aside{width:232px;flex-shrink:0;background:#183c38;color:#eef6eb;padding:30px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:700;letter-spacing:-1px;margin:0 6px 48px}.mark{background:#d4eaa7;color:#183c38;width:43px;height:43px;border-radius:14px;display:grid;place-items:center;font-size:32px}.brand small,.asidebottom small{display:block;font-size:11px;font-weight:400;letter-spacing:0;color:#b9d1c5}.navlabel{font-size:10px;letter-spacing:2px;color:#a6c1b4;margin:0 12px 12px}nav{display:grid;gap:5px}nav button,.asidebottom button{background:transparent;color:#dcebe1;border:0;text-align:left;padding:12px;border-radius:10px}nav button:hover,.asidebottom button:hover{background:#29534b}nav button.active{background:#d4eaa7;color:#183c38;font-weight:650}.navicon{display:inline-block;width:29px;font-size:18px}.asidebottom{margin-top:auto;border-top:1px solid #406159;padding-top:14px}.asidebottom small{padding:8px 12px}main{width:min(1350px,100%);padding:36px 44px 60px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.eyebrow{font-size:11px;letter-spacing:1.9px;font-weight:700;color:var(--green);text-transform:uppercase}h1{font-size:clamp(30px,4vw,47px);letter-spacing:-2px;line-height:1.12;margin:7px 0}h2{font-size:21px;letter-spacing:-.7px;margin:0}h3{margin:0;font-size:16px}.sub{color:var(--muted);margin:7px 0 0}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#184d44}.hero{background:#dceacb;border:1px solid #c9ddb6;border-radius:22px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:22px;position:relative;overflow:hidden}.hero h2{font-size:26px;margin:5px 0}.ring{width:90px;height:90px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}.ring span{width:72px;height:72px;border-radius:50%;background:#dceacb;display:grid;place-items:center;font-size:20px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:21px;min-width:0}.wide{grid-column:1/-1}.cardhead,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.cardhead{margin-bottom:15px}.muted{color:var(--muted);font-size:13px}.link{border:0;background:transparent;color:var(--green);font-size:13px;padding:5px}.item{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid #edf0ea}.item:last-child{border-bottom:0}.item input[type=checkbox]{appearance:none;width:23px;height:23px;border:1.5px solid #aebeb2;border-radius:7px;flex-shrink:0;margin:0;cursor:pointer}.item input:checked{background:var(--green);border-color:var(--green)}.item input:checked:after{content:'✓';color:white;display:grid;place-items:center;font-weight:bold}.done .name{text-decoration:line-through;color:var(--muted)}.name{flex:1}.pill{font-size:11px;background:#e8f0e4;color:#316347;padding:4px 9px;border-radius:20px;white-space:nowrap}.value{font-size:33px;font-weight:700;letter-spacing:-1.6px}.chart{width:100%;height:auto;display:block;margin-top:8px}.progress{height:8px;background:#e6ece3;border-radius:10px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:#438874;border-radius:10px}.empty{color:var(--muted);padding:15px 0;font-size:14px}.icon{padding:4px 10px;font-size:20px}.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.day{min-height:85px;text-align:left;padding:8px;border-radius:9px;overflow:hidden}.day.today{border:2px solid var(--green)}.day b{display:block}.day small{display:block;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--green)}.weekday{text-align:center;font-size:12px;color:var(--muted);padding:7px}.listactions{display:flex;gap:4px}.listactions button{padding:4px 8px;font-size:12px}dialog{border:1px solid var(--line);border-radius:20px;padding:24px;width:min(440px,94vw);color:inherit;box-shadow:0 20px 70px #142c3033}dialog::backdrop{background:#142c3066}.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}label.field{display:grid;gap:5px;margin:12px 0;font-size:13px;font-weight:600}input:not([type=checkbox]),select{width:100%;padding:10px;border:1px solid #bdcbbf;border-radius:9px;background:white;color:inherit}.danger{color:#a03939}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.mobilebrand{display:none}@media(max-width:850px){aside{width:185px;padding:22px 10px}main{padding:25px 22px}.grid{gap:12px}.card{padding:16px}}@media(max-width:640px){.shell{display:block}aside{position:static;width:100%;height:auto;padding:12px 14px}.brand{margin:0 0 10px;font-size:21px}.mark{width:32px;height:32px;font-size:24px;border-radius:10px}.navlabel,.asidebottom{display:none}nav{display:flex;overflow:auto;gap:4px}nav button{white-space:nowrap;padding:8px;font-size:12px}.navicon{width:auto;margin-right:5px;font-size:14px}main{padding:20px 14px}.grid{grid-template-columns:1fr}.top{align-items:flex-start}.hero{padding:18px}.hero h2{font-size:22px}.ring{width:68px;height:68px}.ring span{width:54px;height:54px;font-size:15px}.day{min-height:57px;padding:4px}.day small{font-size:9px}.card{padding:16px}}
+ .weekcard{margin-bottom:18px}.weekscroll{overflow-x:auto}.weektable{width:100%;border-collapse:collapse;min-width:470px;font-size:13px}.weektable th,.weektable td{padding:9px 5px;text-align:center;border-bottom:1px solid var(--line)}.weektable th:first-child,.weektable td:first-child{text-align:left;min-width:105px}.weektable th{color:var(--muted);font-weight:600}.weektable .current{background:#e5efda}.weektable input{width:19px;height:19px;accent-color:var(--green);cursor:pointer}.weightcell{padding:5px 7px;font-size:12px;border:0;background:#edf3e8;border-radius:6px;min-width:25px}
+ .chartlegend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;margin:6px 0;color:#287764}.chartlegend span+span{color:#a56a24}.targetscroll{max-height:420px;overflow:auto}.targettable{min-width:440px}.targettable th,.targettable td{text-align:left!important;padding:10px!important}.targettable thead{position:sticky;top:0;background:#fff}.targettable .current{background:#e5efda}
+ .weightsummary{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.weekgoal{display:grid;gap:2px;text-align:right;background:#e8f0e4;color:#316347;border:1px solid #d5e4ce;padding:7px 11px;border-radius:10px}.weekgoal small{font-size:11px;font-weight:500}.weekgoal b{font-size:16px}
+ .taskdate{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
+ .planhead,.plansection{margin-bottom:16px}.planscroll{overflow:auto;max-height:520px}.plantable{border-collapse:separate;border-spacing:0;font-size:12px;width:100%}.plantable th,.plantable td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px;text-align:center;min-width:42px}.plantable th{background:#edf3e8;white-space:nowrap;position:sticky;top:0;z-index:2}.plantable th:first-child,.plantable td:first-child{position:sticky;left:0;text-align:left;background:white;min-width:185px;max-width:245px;z-index:1}.plantable th:first-child{background:#edf3e8;z-index:3}.plantable input{width:17px;height:17px;accent-color:var(--green);cursor:pointer;vertical-align:middle}.plantable .planname{text-align:left;padding:2px 0;white-space:normal;font-weight:600}.plantable small{display:block;color:var(--muted);font-size:11px}
+ .overviewtasks{max-height:520px;overflow:auto;padding-right:4px}.taskgroup h3{color:var(--green);font-size:13px;letter-spacing:.3px;margin:17px 0 4px}.taskgroup:first-child h3{margin-top:0}.overviewtasks .item{padding:10px 0}.overviewtasks .item b{font-weight:600}.overviewtasks .taskdate{font-size:13px}@media(max-width:640px){.overviewtasks .taskdate{white-space:normal;max-width:95px}.cardhead:has(+ .overviewtasks){flex-wrap:wrap}}
+ .currentweekcard{margin-bottom:16px;border-color:#b8d2b1;background:#f4f9ef}.currentweekcard h3{margin:12px 0 2px;color:var(--green)}.plantable th.activeweek{background:#d4eaa7;color:#183c38}
+ .habitgraph{width:100%;overflow-x:auto}.habitgraph svg{width:100%;min-width:560px;display:block}.habitlegend{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.legendbutton{display:flex;align-items:center;gap:7px;padding:5px 9px;font-size:12px;border-radius:20px}.legendbutton i,.habitdot{width:11px;height:11px;border-radius:50%;display:inline-block;flex-shrink:0}.legendbutton.off{opacity:.45;text-decoration:line-through}.habitdot{margin-right:2px}
+</style>
+<title>Mein Jahr · Dashboard</title>
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+</head>
+<body>
+<div class="shell">
+<aside>
+<div class="brand"><span class="mark">✳</span><div>Mein Jahr<small>Persönlicher Planer</small></div></div>
+<div class="navlabel">WORKSPACE</div>
+<nav id="nav"></nav>
+<div class="asidebottom"><button onclick="go('Daten')">⚙ &nbsp; Daten & Einstellungen</button><small>Dein persönlicher Bereich</small></div>
+</aside>
+<main id="main"><section class="card"><h1>Mein Jahr</h1><p>Die interaktive Wochenübersicht wird geladen.</p><noscript>Bitte öffne diese Datei in einem Browser mit aktiviertem JavaScript.</noscript><p>Falls diese Meldung stehen bleibt, öffne index.html direkt in deinem normalen Browser, zum Beispiel Firefox oder Edge.</p></section></main>
+</div>
+<dialog id="modal"><form id="form"><div class="dialoghead"><h2 id="modalTitle"></h2><button type="button" class="icon" onclick="document.getElementById('modal').close()">×</button></div><div id="fields"></div><div class="actions"><button type="button" onclick="document.getElementById('modal').close()">Abbrechen</button><button class="primary" type="submit">Speichern</button></div></form></dialog>
+<input type="file" id="import" accept=".json,application/json" hidden>
+<script>(function(){
+const $=id=>document.getElementById(id);
+const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const today=()=>dateKey(new Date());
+const parse=s=>new Date(s+'T12:00:00');
+const plus=(s,n)=>{let d=parse(s);d.setDate(d.getDate()+n);return dateKey(d)};
+const fmt=(s,opt={day:'numeric',month:'long'})=>parse(s).toLocaleDateString('de-DE',opt);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const sample=()=>({habits:[],checks:{},weights:[],tasks:[],goals:[]});
+let data;try{data=JSON.parse(localStorage.getItem('mein-jahr-v1'))||sample()}catch{data=sample()}
+
+
+const exportedKey='mein-jahr-last-export-v1';
+let exportPending=true,warningActive=false;
+function dataFingerprint(){
+  const s=JSON.stringify(data);let a=2166136261,b=5381;
+  for(let i=0;i<s.length;i++){a=Math.imul(a^s.charCodeAt(i),16777619);b=Math.imul(b,33)^s.charCodeAt(i)}
+  return s.length+':'+(a>>>0)+':'+(b>>>0);
+}
+function warnBeforeClose(e){e.preventDefault();e.returnValue='';}
+function updateExportLabel(){
+  const label=document.getElementById('exportReminder');
+  if(label)label.textContent=exportPending?'Seit der letzten JSON-Sicherung liegen Änderungen vor.':'Der aktuelle Stand wurde zum Export vorgemerkt.';
+}
+function refreshExportWarning(){
+  let last=null;
+  try{last=localStorage.getItem(exportedKey)}catch{}
+  exportPending=last!==dataFingerprint();
+  if(exportPending&&!warningActive){window.addEventListener('beforeunload',warnBeforeClose);warningActive=true}
+  if(!exportPending&&warningActive){window.removeEventListener('beforeunload',warnBeforeClose);warningActive=false}
+  updateExportLabel();
+}
+function markExportStarted(){
+  try{localStorage.setItem(exportedKey,dataFingerprint())}catch{}
+  refreshExportWarning();
+}
+
+const backupKey='mein-jahr-backups-v1';
+let backupProblem='';
+function readBackups(){
+  try{
+    const b=JSON.parse(localStorage.getItem(backupKey)||'{}');
+    return {recent:Array.isArray(b.recent)?b.recent:[],daily:Array.isArray(b.daily)?b.daily:[]};
+  }catch{return {recent:[],daily:[]}}
+}
+function storeBackup(previous,payload){
+  try{
+    let b=readBackups(),day=today(),at=new Date().toISOString();
+    if(previous&&previous!==payload&&!b.recent.some(x=>x.payload===previous)){
+      b.recent.unshift({id:uid(),at,payload:previous});
+    }
+    b.recent=b.recent.slice(0,10);
+    b.daily=b.daily.filter(x=>x.day!==day);
+    b.daily.unshift({id:uid(),day,at,payload});
+    b.daily=b.daily.slice(0,7);
+    try{localStorage.setItem(backupKey,JSON.stringify(b))}
+    catch{
+      b.recent=b.recent.slice(0,2);b.daily=b.daily.slice(0,2);
+      localStorage.setItem(backupKey,JSON.stringify(b));
+    }
+    backupProblem='';
+  }catch{backupProblem='Automatische Sicherung fehlgeschlagen. Bitte jetzt eine JSON-Datei exportieren.'}
+}
+function save(){
+  const payload=JSON.stringify(data);
+  let previous=null;
+  try{previous=localStorage.getItem('mein-jahr-v1');localStorage.setItem('mein-jahr-v1',payload)}
+  catch{alert('Der Browserspeicher ist voll oder nicht verfügbar. Bitte exportiere deine Daten als JSON.');return}
+  if(previous!==payload)storeBackup(previous,payload);
+  refreshExportWarning();
+}
+function backupCard(){
+  const b=readBackups(),items=[...b.recent,...b.daily].sort((a,b)=>b.at.localeCompare(a.at));
+  const seen=new Set(),unique=items.filter(x=>{if(seen.has(x.payload))return false;seen.add(x.payload);return true});
+  const rows=unique.map(x=>'<div class="item"><span class="name">'+esc(new Date(x.at).toLocaleString('de-DE'))+'</span><button onclick="exportLocalBackup(\''+esc(x.id)+'\')">Export</button><button onclick="restoreLocalBackup(\''+esc(x.id)+'\')">Wiederherstellen</button></div>').join('');
+  return card('Automatische Sicherungen','<p>Beim Speichern entstehen im Browser bis zu 10 frühere Stände und 7 Tagesstände. Sie gehen beim Löschen der Website-Daten ebenfalls verloren.</p>'+(backupProblem?'<p class="danger">'+esc(backupProblem)+'</p>':'')+(rows||empty('Noch keine Sicherungsstände vorhanden.')));
+}
+function getLocalBackup(id){
+  const b=readBackups();return [...b.recent,...b.daily].find(x=>x.id===id);
+}
+function restoreLocalBackup(id){
+  try{
+    const entry=getLocalBackup(id),d=JSON.parse(entry.payload);
+    if(!Array.isArray(d.habits)||!Array.isArray(d.weights)||!Array.isArray(d.tasks)||!Array.isArray(d.goals)||!d.checks||typeof d.checks!=='object')throw Error();
+    if(!confirm('Den aktuellen Stand durch diese Sicherung ersetzen?'))return;
+    data=d;updateCleaningFortnightly();save();render();
+  }catch{alert('Dieser Sicherungsstand konnte nicht geladen werden.')}
+}
+function exportLocalBackup(id){
+  try{
+    const entry=getLocalBackup(id),d=JSON.parse(entry.payload);
+    const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));
+    a.href=url;a.download='mein-jahr-sicherung-'+entry.at.slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }catch{alert('Dieser Sicherungsstand konnte nicht exportiert werden.')}
+}
+
+let page='Heute',month=today().slice(0,7),selected=today(),taskFilter='Alle',submitAction;
+const pages=[['Heute','◉'],['Kalender','▦'],['Gewicht','↗'],['Gewohnheiten','✓'],['Aufgaben','☷'],['Haushaltsplan','⌂'],['Jahresziele','◎'],['Daten','⚙']];
+function go(p){page=p;render();window.scrollTo(0,0)}
+function pageHeader(title,sub,action=''){return '<div class="top"><div><div class="eyebrow">Mein Jahr / '+esc(page)+'</div><h1>'+esc(title)+'</h1><p class="sub">'+esc(sub)+'</p></div>'+action+'</div>'}
+function btn(label,fn){return '<button class="primary" onclick="'+fn+'">'+label+'</button>'}
+function card(title,body,action='',wide=false){return '<section class="card '+(wide?'wide':'')+'"><div class="cardhead"><h2>'+title+'</h2>'+action+'</div>'+body+'</section>'}
+function link(t,p){return '<button class="link" onclick="go(\''+p+'\')">'+t+' →</button>'}
+function empty(t){return '<div class="empty">'+t+'</div>'}
+function checkKey(id,d){return id+'|'+d}
+function checked(id,d){return !!data.checks[checkKey(id,d)]}
+function habitToggle(id,d){let k=checkKey(id,d);data.checks[k]=!data.checks[k];save();render()}
+function habitRows(d){return data.habits.map(h=>'<div class="item '+(checked(h.id,d)?'done':'')+'"><input aria-label="'+esc(h.name)+'" type="checkbox" '+(checked(h.id,d)?'checked':'')+' onchange="habitToggle(\''+h.id+'\',\''+d+'\')"><span class="name">'+esc(h.name)+'</span></div>').join('')||empty('Noch keine Gewohnheiten.')}
+let habitYear=parse(today()).getFullYear(),hiddenHabitSeries=new Set();
+const habitColors=['#287764','#b56029','#6262b3','#ae427a','#387caa','#687a38'];
+function shiftHabitYear(n){habitYear+=n;render()}
+function resetHabitYear(){habitYear=parse(today()).getFullYear();render()}
+function toggleHabitSeries(id){if(hiddenHabitSeries.has(id))hiddenHabitSeries.delete(id);else hiddenHabitSeries.add(id);render()}
+function habitYearWeeks(year){
+let first=year+'-01-01',last=year+'-12-31',weeks=[];
+for(let start=monday(first);start<=last;start=plus(start,7)){
+let dates=[];for(let i=0;i<7;i++){let d=plus(start,i);if(d>=first&&d<=last)dates.push(d)}
+let iso=isoWeek(start);weeks.push({start,dates,label:'KW '+iso.week,isoYear:iso.year});
+}
+return weeks;
+}
+function habitYearView(){
+let weeks=habitYearWeeks(habitYear),now=today(),habits=data.habits.map((h,i)=>{
+let counts=weeks.map(w=>w.dates.filter(d=>checked(h.id,d)).length);
+return {...h,color:habitColors[i%habitColors.length],counts,total:counts.reduce((a,b)=>a+b,0)};
+});
+let x=i=>36+i*700/Math.max(1,weeks.length-1),y=n=>180-n*22;
+let visible=weeks.map((w,i)=>w.dates[0]<=now?i:-1).filter(i=>i>=0);
+let grid=Array.from({length:8},(_,n)=>'<line x1="36" x2="736" y1="'+y(n)+'" y2="'+y(n)+'" stroke="#dce3da"/><text x="25" y="'+(y(n)+4)+'" text-anchor="end">'+n+'</text>').join('');
+let ticks=weeks.map((w,i)=>i===0||i===weeks.length-1||i%4===0?'<text x="'+x(i)+'" y="200" text-anchor="middle">'+w.label.replace('KW ','')+'</text>':'').join('');
+let lines=habits.filter(h=>!hiddenHabitSeries.has(h.id)).map(h=>{
+let points=visible.map(i=>x(i)+','+y(h.counts[i])).join(' ');
+return '<polyline points="'+points+'" fill="none" stroke="'+h.color+'" stroke-width="2.5" stroke-linejoin="round"/>'+visible.map(i=>'<circle cx="'+x(i)+'" cy="'+y(h.counts[i])+'" r="3" fill="'+h.color+'"><title>'+esc(h.name)+' · '+weeks[i].label+' · '+h.counts[i]+' Tage</title></circle>').join('');
+}).join('');
+let legend=habits.map(h=>'<button class="legendbutton '+(hiddenHabitSeries.has(h.id)?'off':'')+'" onclick="toggleHabitSeries(\''+h.id+'\')" aria-pressed="'+(!hiddenHabitSeries.has(h.id))+'"><i style="background:'+h.color+'"></i>'+esc(h.name)+'</button>').join('');
+let graph='<p class="muted">Erledigte Tage je Kalenderwoche (0–7). Die Achse zeigt das ganze Jahr. Zukünftige Wochen bleiben leer.</p><div class="habitgraph"><svg viewBox="0 0 760 218" role="img" aria-label="Gewohnheiten pro Kalenderwoche" xmlns="http://www.w3.org/2000/svg"><g font-size="11" fill="#697970">'+grid+ticks+lines+'<text x="386" y="216" text-anchor="middle">Kalenderwoche</text></g></svg></div><div class="habitlegend">'+legend+'</div>';
+let total=habits.map(h=>'<div class="item"><i class="habitdot" style="background:'+h.color+'"></i><div class="name"><b>'+esc(h.name)+'</b></div><span class="pill">'+h.total+' Tage</span><button class="link" onclick="edit(\'habit\',\''+h.id+'\')">Ändern</button></div>').join('')||empty('Noch keine Gewohnheiten.');
+return '<section class="card planhead"><div class="cardhead"><div><div class="eyebrow">Jahresauswertung</div><h2>'+habitYear+'</h2></div><div class="listactions"><button onclick="shiftHabitYear(-1)">‹</button><button onclick="resetHabitYear()">Dieses Jahr</button><button onclick="shiftHabitYear(1)">›</button></div></div></section><div class="grid">'+card('Verlauf nach Kalenderwochen',graph,'',true)+card('Erledigte Tage im Jahr',total,'',true)+'</div>';
+}
+const intervals={daily:1,weekly:7,fortnightly:14};
+function occurs(t,d){if(d<t.date)return false;if(t.periodPlan){let x=parse(d),m=x.getMonth(),day=x.getDate();if(t.repeat==='weekly')return x.getDay()===1;if(t.repeat==='fortnightly')return d===fortnightStart(d);if(t.repeat==='monthly')return day===1;if(t.repeat==='quarterly')return day===1&&m%3===0;if(t.repeat==='halfyearly')return day===1&&m%6===0;if(t.repeat==='yearly')return day===1&&m===0}if(t.repeat==='none')return d===t.date;if(t.repeat==='monthly')return d.slice(8)===t.date.slice(8);return (parse(d)-parse(t.date))/86400000>=0 && Math.round((parse(d)-parse(t.date))/86400000)%intervals[t.repeat]===0}
+function taskDone(t,d){return t.repeat==='none'?t.done:!!t.completed?.[d]}
+function toggleTask(id,d){let t=data.tasks.find(x=>x.id===id);if(t.repeat==='none')t.done=!t.done;else{t.completed??={};t.completed[d]=!t.completed[d]}save();render()}
+function taskRows(d,filter='Alle'){let list=data.tasks.filter(t=>occurs(t,d)&&(filter==='Alle'||t.type===filter));return list.map(t=>'<div class="item '+(taskDone(t,d)?'done':'')+'"><input type="checkbox" aria-label="'+esc(t.name)+'" '+(taskDone(t,d)?'checked':'')+' onchange="toggleTask(\''+t.id+'\',\''+d+'\')"><span class="name">'+esc(t.name)+'</span><span class="pill">'+esc(t.type==='Putzplan'?'Haushaltsplan':t.type)+'</span></div>').join('')||empty('Keine Aufgaben für diesen Tag.')}
+let overviewShowDone=false;
+function cleaningPeriod(repeat,d){
+let x=parse(d),y=x.getFullYear(),m=x.getMonth();
+if(repeat==='weekly'){let key=monday(d);return {key,deadline:plus(key,6)}}
+if(repeat==='fortnightly'){let key=fortnightStart(d);return {key,deadline:plus(key,13)}}
+let step={monthly:1,quarterly:3,halfyearly:6,yearly:12}[repeat];if(!step)return null;
+let first=new Date(y,Math.floor(m/step)*step,1,12),next=new Date(y,Math.floor(m/step)*step+step,1,12);
+return {key:dateKey(first),deadline:plus(dateKey(next),-1)};
+}
+function overviewTasks(){
+let d=today(),end=plus(monday(d),6),items=[];
+for(let t of data.tasks){
+if(t.periodPlan&&t.type==='Putzplan'){
+let p=cleaningPeriod(t.repeat,d);if(!p||t.date>d)continue;
+items.push({t,key:p.key,deadline:p.deadline,done:taskDone(t,p.key),label:repeatNames[t.repeat]});
+}else{
+for(let day=d;day<=end;day=plus(day,1))if(occurs(t,day))
+items.push({t,key:day,deadline:day,done:taskDone(t,day),label:t.type==='Putzplan'?'Haushaltsplan · '+repeatNames[t.repeat]:'To-do'});
+}
+}
+return items.filter(x=>overviewShowDone||!x.done).sort((a,b)=>a.deadline.localeCompare(b.deadline)||a.t.name.localeCompare(b.t.name,'de'));
+}
+function toggleOverviewDone(){overviewShowDone=!overviewShowDone;render()}
+function toggleOverviewTask(id,key,box){
+let t=data.tasks.find(x=>x.id===id);if(!t)return;
+if(t.repeat==='none')t.done=box.checked;else{t.completed??={};t.completed[key]=box.checked}
+box.closest('.item').classList.toggle('done',box.checked);save();
+}
+function weeklyTaskRows(type){
+let d=today(),end=plus(monday(d),6),items=overviewTasks().filter(x=>x.t.type===type),sections=[['Bis Ende dieser Woche',items.filter(x=>x.deadline<=end)],['Längerfristiger Haushaltsplan',items.filter(x=>x.deadline>end)]];
+return '<div class="overviewtasks">'+sections.filter(([,a])=>a.length).map(([label,a])=>'<div class="taskgroup"><h3>'+label+'</h3>'+a.map(x=>'<div class="item '+(x.done?'done':'')+'"><input type="checkbox" aria-label="'+esc(x.t.name)+'" '+(x.done?'checked':'')+' onchange="toggleOverviewTask(\''+x.t.id+'\',\''+x.key+'\',this)"><div class="name"><b>'+esc(x.t.name)+'</b><div class="muted">'+(x.t.type==='Putzplan'?'Haushaltsplan · ':'')+esc(x.label)+'</div></div><span class="taskdate">'+(x.deadline===d?'Heute · ': 'Bis ')+fmt(x.deadline,{weekday:'short',day:'numeric',month:'short',year:'numeric'})+'</span></div>').join('')+'</div>').join('')+(items.length?'':empty('Keine offenen Aufgaben in diesen Zeiträumen.'))+'</div>';
+}
+function weights(){return [...data.weights].sort((a,b)=>a.date.localeCompare(b.date))}
+function num(n){return Number(n).toLocaleString('de-DE',{maximumFractionDigits:1})}
+function goalProgress(g){let w=weights();if(g.unit.toLowerCase()!=='kg'||w.length<2)return '';let start=w[0].value,current=w.at(-1).value;if(start===g.value)return '';let p=Math.max(0,Math.min(100,Math.round((current-start)/(g.value-start)*100)));return '<div class="progress"><i style="width:'+p+'%"></i></div><div class="muted">'+p+' % seit erstem Messwert</div>'}
+function goalRows(){return [...data.goals].sort((a,b)=>a.date.localeCompare(b.date)).map(g=>'<div class="item"><div class="name"><b>'+esc(g.name)+'</b><div class="muted">'+fmt(g.date,{day:'numeric',month:'long',year:'numeric'})+'</div>'+goalProgress(g)+'</div><span class="pill">'+num(g.value)+' '+esc(g.unit)+'</span><button class="link" onclick="edit(\'goal\',\''+g.id+'\')">Bearbeiten</button></div>').join('')||empty('Noch keine Ziele angelegt.')}
+let weekStart=plus(today(),-((parse(today()).getDay()+6)%7));
+function moveWeek(n){weekStart=plus(weekStart,n*7);render()}
+function resetWeek(){weekStart=plus(today(),-((parse(today()).getDay()+6)%7));render()}
+function weekView(){let days=Array.from({length:7},(_,i)=>plus(weekStart,i));return '<section class="card weekcard"><div class="cardhead"><div><div class="eyebrow">Wochenplan</div><h2>'+fmt(days[0],{day:'numeric',month:'short'})+' – '+fmt(days[6],{day:'numeric',month:'short',year:'numeric'})+'</h2></div><div class="listactions"><button onclick="moveWeek(-1)">‹</button><button onclick="resetWeek()">Heute</button><button onclick="moveWeek(1)">›</button></div></div><div class="weekscroll"><table class="weektable"><thead><tr><th>Gewohnheit</th>'+days.map(d=>'<th class="'+(d===today()?'current':'')+'">'+fmt(d,{weekday:'short'})+'<br>'+parse(d).getDate()+'.</th>').join('')+'</tr></thead><tbody>'+data.habits.map(h=>'<tr><td>'+esc(h.name)+'</td>'+days.map(d=>'<td class="'+(d===today()?'current':'')+'"><input type="checkbox" aria-label="'+esc(h.name)+' '+d+'" '+(checked(h.id,d)?'checked':'')+' onchange="habitToggle(\''+h.id+'\',\''+d+'\')"></td>').join('')+'</tr>').join('')+'<tr><td>Gewicht</td>'+days.map(d=>{let w=data.weights.find(x=>x.date===d);return '<td><button class="weightcell" onclick="editWeekWeight(\''+d+'\')">'+(w?num(w.value):'+')+'</button></td>'}).join('')+'</tr><tr><td>Aufgaben</td>'+days.map(d=>'<td><button class="weightcell" onclick="selectDay(\''+d+'\');go(\'Kalender\')">'+data.tasks.filter(t=>occurs(t,d)).length+'</button></td>').join('')+'</tr></tbody></table></div><p class="muted">Häkchen direkt setzen. Für einen Gewichtswert auf die Zahl oder das Plus tippen.</p></section>'}
+function editWeekWeight(d){if(data.weights.some(w=>w.date===d)){edit('weight',d)}else edit('weight',null,d)}
+function initializeWeightPlan(){
+if('weightPlan' in data)return;
+let w=weights(),last=w.at(-1),g=[...data.goals].filter(x=>String(x.unit).toLowerCase()==='kg'&&x.date>=(last?.date||today())).sort((a,b)=>b.date.localeCompare(a.date))[0];
+data.weightPlan=last?{target:g?.value??Math.round((last.value-3)*10)/10,deadline:g?.date||((new Date().getFullYear()+1)+'-12-31'),startDate:last.date,startValue:last.value,weekly:{}}:null;
+}
+function monday(d){return plus(d,-((parse(d).getDay()+6)%7))}
+function weeklyValue(p,start){let end=plus(start,6);let total=Math.max(1,(parse(p.deadline)-parse(p.startDate))/86400000);let elapsed=Math.max(0,Math.min(total,Math.round((parse(end)-parse(p.startDate))/86400000)));return p.weekly?.[start]??Math.round((p.startValue+(p.target-p.startValue)*elapsed/total)*10)/10}
+function weightWeekBadge(){
+let p=data.weightPlan,d=monday(today());
+if(!p||plus(d,6)<p.startDate||d>p.deadline)return '';
+return '<button class="weekgoal" onclick="editWeeklyTarget(\''+d+'\')" title="Wochenziel bearbeiten"><small>Wochenziel</small><b>'+num(weeklyValue(p,d))+' kg</b></button>';
+}
+function weightPlanView(){
+let p=data.weightPlan;
+if(!p)return card('Gewichtsziel',empty('Noch kein Gesamtziel eingerichtet.'),'<button class="link" onclick="editWeightPlan()">Ziel anlegen</button>',true);
+let rows=[],d=monday(p.startDate),now=monday(today()),w=weights();
+for(let i=0;i<520&&d<=p.deadline;i++,d=plus(d,7)){
+let end=plus(d,6),actual=w.filter(x=>x.date>=d&&x.date<=end).at(-1),custom=p.weekly?.[d]!==undefined;
+rows.push('<tr class="'+(d===now?'current':'')+'"><td>'+fmt(d,{day:'numeric',month:'short'})+' – '+fmt(end,{day:'numeric',month:'short'})+(d===now?' <span class="pill">Diese Woche</span>':'')+'</td><td><b>'+num(weeklyValue(p,d))+' kg</b>'+(custom?' <span class="muted">angepasst</span>':'')+'</td><td>'+(actual?num(actual.value)+' kg':'—')+'</td><td><button class="link" onclick="editWeeklyTarget(\''+d+'\')">Ändern</button></td></tr>');
+}
+return card('Gewichtsziel','<div class="value">'+num(p.target)+' kg</div><div class="muted">Gesamtziel bis '+fmt(p.deadline,{day:'numeric',month:'long',year:'numeric'})+'</div>','<button class="link" onclick="editWeightPlan()">Gesamtziel ändern</button>',true)+card('Wochenziele','<p class="muted">Die Werte werden gleichmäßig bis zum Gesamtziel berechnet. Einzelne Wochen kannst du ändern.</p><div class="weekscroll targetscroll"><table class="weektable targettable"><thead><tr><th>Woche</th><th>Ziel</th><th>Letzter Messwert</th><th></th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>','',true);
+}
+function editWeightPlan(){
+let p=data.weightPlan||{target:'',deadline:((new Date().getFullYear()+1)+'-12-31'),startDate:today(),startValue:weights().at(-1)?.value??''};
+$('modalTitle').textContent='Gewichtsziel bearbeiten';
+$('fields').innerHTML=field('Gesamtziel in kg','target','number',p.target,'min="0.1" max="1000" step="0.1"')+field('Zieldatum','deadline','date',p.deadline)+field('Startdatum','startDate','date',p.startDate)+field('Startgewicht in kg','startValue','number',p.startValue,'min="0.1" max="1000" step="0.1"');
+submitAction=v=>{let o=Object.fromEntries(v.entries());if(o.deadline<=o.startDate){alert('Das Zieldatum muss nach dem Startdatum liegen.');return}data.weightPlan={...o,target:+o.target,startValue:+o.startValue,weekly:p.weekly||{}};save();$('modal').close();render()};
+$('modal').showModal();
+}
+function editWeeklyTarget(d){
+let p=data.weightPlan;if(!p)return;
+$('modalTitle').textContent='Wochenziel bearbeiten';
+$('fields').innerHTML=field('Ziel für Woche ab '+fmt(d)+' in kg','value','number',weeklyValue(p,d),'min="0.1" max="1000" step="0.1"')+'<button type="button" id="resetTarget">Automatischen Wert verwenden</button>';
+$('resetTarget').onclick=()=>{delete p.weekly[d];save();$('modal').close();render()};
+submitAction=v=>{p.weekly??={};p.weekly[d]=Number(v.get('value'));save();$('modal').close();render()};
+$('modal').showModal();
+}
+function chart(){
+let w=weights(),p=data.weightPlan;
+if(!w.length)return empty('Trage deinen ersten Gewichtswert ein.');
+let vals=w.map(x=>+x.value);if(p)vals.push(p.target);
+let lo=Math.floor(Math.min(...vals)-1),hi=Math.ceil(Math.max(...vals)+1);
+let start=parse(w[0].date).getTime(),end=parse(w.at(-1).date).getTime();
+let y=v=>12+(hi-v)/(hi-lo)*120;
+let pts=w.map(x=>[40+(end===start?0.5:(parse(x.date).getTime()-start)/(end-start))*460,y(x.value)]);
+let line=pts.map(p=>p.join(',')).join(' ');
+let grids=[0,0.5,1].map(f=>'<line x1="40" x2="500" y1="'+(12+120*f)+'" y2="'+(12+120*f)+'" stroke="#e1e8df"/><text x="32" y="'+(16+120*f)+'" text-anchor="end">'+num(hi-(hi-lo)*f)+'</text>').join('');
+return '<svg class="chart" viewBox="0 0 520 163" role="img" aria-label="Gewichtsverlauf mit Gesamtziel" xmlns="http://www.w3.org/2000/svg"><g font-size="11" fill="#697970">'+grids+'<polygon points="40,132 '+line+' 500,132" fill="#dcece3" opacity=".8"/>'+(p?'<line x1="40" x2="500" y1="'+y(p.target)+'" y2="'+y(p.target)+'" stroke="#a56a24" stroke-width="2.5" stroke-dasharray="7 4"/>':'')+'<polyline points="'+line+'" fill="none" stroke="#287764" stroke-width="3" stroke-linejoin="round"/>'+pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#287764"/>').join('')+'<text x="40" y="153">'+fmt(w[0].date)+'</text><text x="500" y="153" text-anchor="end">'+fmt(w.at(-1).date)+'</text></g></svg><div class="chartlegend"><span>● Messwerte</span>'+(p?'<span>┄ Gesamtziel '+num(p.target)+' kg</span>':'')+'</div>';
+}
+function weightPage(){return pageHeader('Gewicht','Messwerte, Gesamtziel und deine Wochenziele.',btn('+ Eintrag',"edit('weight')"))+'<div class="grid">'+card('Verlauf',chart(),'',true)+weightPlanView()+card('Messwerte',weights().reverse().map(x=>'<div class="item"><span class="name">'+fmt(x.date,{day:'numeric',month:'long',year:'numeric'})+'</span><b>'+num(x.value)+' kg</b><button class="link" onclick="edit(\'weight\',\''+x.date+'\')">Ändern</button></div>').join('')||empty('Keine Messwerte.'),'',true)+'</div>'}
+const cleaningSeed=[
+['weekly','',['Klo putzen','Waschbecken säubern','Pflanzen gießen']],
+['fortnightly','',['Staub wischen (auch Fußleisten)','Spiegel putzen']],
+['monthly','',['Treppenhaus saugen','Schrankfronten abwischen','Mülleimer auswischen','Dusche putzen','Duschmatte/Handtücher wechseln','Bett beziehen','Abos kontrollieren','Spülmaschine warten','Schimmelentferner','Jahresziele kontrollieren']],
+['halfyearly','Küche',['Küchenschränke/-schubladen auswischen','Backofen reinigen','Dunstabzugshaube reinigen','Waschmaschinentrommel reinigen','Waschmittelfach reinigen']],
+['halfyearly','Sonstiges',['Fußleisten feucht abwischen','Türrahmen & Türen abwischen','Treppenhaus & Flur wischen','Schreibtischmatte waschen','Strom/Gas Tarife prüfen','Garderobe auswischen','Auto saugen/putzen','Schubladen auswischen (Arbeit/Küche/...)','Boden dampfen']],
+['quarterly','Küche',['Kühlschrank auswischen','Kaffeemaschine warten','Spülmaschine reinigen']],
+['quarterly','Bad',['Badkommode auswischen','Bademantel waschen','Zahnbürstenaufsatz wechseln']],
+['quarterly','Allgemein',['Fenster putzen','Staubsauger warten','Pflanzen düngen']],
+['yearly','Wohnbereich',['Sofakissen & -decken reinigen','Hinter/Unter dem Sofa wischen','Beamer reinigen']],
+['yearly','Küche',['Gefrierfach abtauen']],
+['yearly','Sonstiges',['Kleiderschrank ausmisten/wischen','Betttopper waschen','Deckenlampen reinigen','Steuer vom Vorjahr machen','Datensicherung','Zahnarzt','Versicherungen kontrollieren','Inspektion/TÜV Auto','Inspektion/TÜV Motorrad']]
+];
+const cleaningStartYear=2027;
+let cleaningYear=Math.max(cleaningStartYear,parse(today()).getFullYear());
+function seedCleaningPlan(){
+if(data.cleaningSeedVersion>=1)return;
+let year=cleaningStartYear,first=year+'-01-01';
+for(let [repeat,section,names] of cleaningSeed)for(let name of names){
+data.tasks.push({id:uid(),name,type:'Putzplan',repeat,section,periodPlan:true,date:repeat==='weekly'?monday(year+'-01-04'):repeat==='fortnightly'?fortnightStart(monday(year+'-01-04')):first,completed:{}});
+}
+data.cleaningSeedVersion=1;save();
+}
+function updateCleaningPlanV2(){
+if(data.cleaningSeedVersion>=2)return;
+let removed=[
+['halfyearly','Waschmaschinentrommel reinigen'],
+['halfyearly','Waschmittelfach reinigen'],
+['halfyearly','Boden dampfen'],
+['yearly','Hinter/Unter dem Sofa wischen']
+];
+for(let [repeat,name] of removed){
+let matches=data.tasks.filter(t=>t.periodPlan&&t.type==='Putzplan'&&t.repeat===repeat&&t.name===name);
+if(matches.length){data.archivedCleaningTasks??=[];data.archivedCleaningTasks.push(...matches);let ids=new Set(matches.map(t=>t.id));data.tasks=data.tasks.filter(t=>!ids.has(t.id))}
+}
+for(let t of data.tasks){
+if(!t.periodPlan||t.type!=='Putzplan')continue;
+if(t.repeat==='halfyearly'&&t.name==='Auto saugen/putzen'){t.repeat='quarterly';t.section='Allgemein'}
+if(t.repeat==='halfyearly'&&t.name==='Türrahmen & Türen abwischen')t.name='Türrahmen + Türen abwischen';
+}
+let year=cleaningStartYear;
+for(let name of ['Versicherungsbeitrag Auto','Versicherungsbeitrag Motorrad','Abrechnung Gas','Abrechnung Strom','Abrechnung GEZ']){
+if(!data.tasks.some(t=>t.periodPlan&&t.type==='Putzplan'&&t.repeat==='yearly'&&t.name===name))
+data.tasks.push({id:uid(),name,type:'Putzplan',repeat:'yearly',section:'Sonstiges',periodPlan:true,date:year+'-01-01',completed:{}});
+}
+data.cleaningSeedVersion=2;save();
+}
+function updateCleaningFortnightly(){
+if(data.fortnightlyCleaningVersion>=1)return;
+for(let t of data.tasks){
+if(!t.periodPlan||t.type!=='Putzplan'||t.repeat!=='weekly'||!['Staub wischen (auch Fußleisten)','Spiegel putzen'].includes(t.name))continue;
+t.previousWeeklyCompleted={...(t.completed||{})};
+let mapped={};
+for(let [key,done] of Object.entries(t.completed||{})){
+if(done&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(key)&&!isNaN(parse(key)))mapped[fortnightStart(key)]=true;
+}
+t.completed=mapped;t.repeat='fortnightly';
+}
+data.fortnightlyCleaningVersion=1;save();
+}
+function setCleaningStartYear(){
+if(data.cleaningStartYear===cleaningStartYear)return;
+let first=cleaningStartYear+'-01-01',firstWeek=monday(cleaningStartYear+'-01-04');
+for(let t of data.tasks){
+if(!t.periodPlan||t.type!=='Putzplan')continue;
+let earliest=['weekly','fortnightly'].includes(t.repeat)?firstWeek:first;
+if(t.date<earliest)t.date=earliest;
+}
+data.cleaningStartYear=cleaningStartYear;save();
+}
+function addMonthlyCoffeeCleaning(){
+if(data.monthlyCoffeeAdded)return;
+if(!data.tasks.some(t=>t.periodPlan&&t.type==='Putzplan'&&t.repeat==='monthly'&&t.name.trim().toLocaleLowerCase('de')==='kaffeemaschine putzen'))
+data.tasks.push({id:uid(),name:'Kaffeemaschine putzen',type:'Putzplan',repeat:'monthly',section:'',periodPlan:true,date:cleaningStartYear+'-01-01',completed:{}});
+data.monthlyCoffeeAdded=true;save();
+}
+function fortnightStart(d){
+let anchor=monday(cleaningStartYear+'-01-04'),days=Math.round((parse(d)-parse(anchor))/86400000);
+return plus(anchor,Math.floor(days/14)*14);
+}
+function isoWeek(d){
+let start=monday(d),thursday=plus(start,3),year=parse(thursday).getFullYear(),first=monday(year+'-01-04');
+return {year,week:1+Math.round((parse(start)-parse(first))/604800000),start,end:plus(start,6)};
+}
+function currentCleaningWeek(){
+let w=isoWeek(today()),first=monday(cleaningStartYear+'-01-04'),active=w.start>=first;
+let shown=active?w:isoWeek(first);
+let tasks=data.tasks.filter(t=>t.type==='Putzplan'&&t.periodPlan&&(t.repeat==='weekly'&&t.date<=shown.start||t.repeat==='fortnightly'&&fortnightStart(shown.start)>=t.date));
+let rows=tasks.map(t=>{let key=t.repeat==='fortnightly'?fortnightStart(shown.start):shown.start;return '<div class="item '+(taskDone(t,key)?'done':'')+'"><input type="checkbox" aria-label="'+esc(t.name)+'" '+(taskDone(t,key)?'checked':'')+' onchange="togglePlanTask(\''+t.id+'\',\''+key+'\',this);this.closest(\'.item\').classList.toggle(\'done\',this.checked)"><span class="name">'+esc(t.name)+'</span></div>'}).join('');
+return '<section class="card currentweekcard"><div class="cardhead"><div><div class="eyebrow">Aktuelle Kalenderwoche</div><h2>KW '+w.week+' · '+w.year+'</h2><div class="muted">'+fmt(w.start,{day:'numeric',month:'short'})+' – '+fmt(w.end,{day:'numeric',month:'short',year:'numeric'})+'</div></div><button class="link" onclick="jumpCleaningWeek()">Zur Wochenübersicht ↓</button></div>'+(active?'':'<p class="muted">Der Haushaltsplan startet 2027. Vorschau auf KW '+shown.week+'/'+shown.year+' ab '+fmt(shown.start)+'.</p>')+'<h3>'+(active?'Diese Woche':'Erste Woche')+'</h3>'+rows+'</section>';
+}
+function jumpCleaningWeek(){
+let w=isoWeek(today()),first=monday(cleaningStartYear+'-01-04');if(w.start<first)w=isoWeek(first);
+cleaningYear=w.year;render();
+requestAnimationFrame(()=>{let section=document.getElementById('weeklyCleaningMatrix');if(!section)return;let scroll=section.querySelector('.planscroll'),cell=section.querySelector('[data-week="'+w.week+'"]');if(scroll&&cell)scroll.scrollLeft=Math.max(0,cell.offsetLeft-210);section.scrollIntoView({behavior:'smooth',block:'start'})});
+}
+function applyHabitPreset(){
+if(data.habitPresetVersion>=1)return;
+let names=['7000 Schritte','Gym','Ernährung','Fortbildung','Beauty'],old=data.habits||[];
+let selected=names.map(name=>old.find(h=>h.name.trim().toLocaleLowerCase('de')===name.toLocaleLowerCase('de'))||{id:uid(),name});
+let used=new Set(selected.map(h=>h.id)),archived=old.filter(h=>!used.has(h.id));
+if(archived.length){data.archivedHabits??=[];data.archivedHabits.push(...archived)}
+data.habits=selected;data.habitPresetVersion=1;save();
+}
+function planPeriods(repeat,year){
+if(repeat==='weekly'){let start=monday(year+'-01-04'),end=monday((year+1)+'-01-04'),out=[];for(let d=start,i=1;d<end;d=plus(d,7),i++)out.push({key:d,label:'KW '+i});return out}
+if(repeat==='fortnightly'){
+let out=[];
+for(let d=fortnightStart(year+'-01-01');d<(year+1)+'-01-01';d=plus(d,14)){
+out.push({key:d,label:fmt(d,{day:'numeric',month:'short'})+' – '+fmt(plus(d,13),{day:'numeric',month:'short'})});
+}
+return out;
+}
+let step={monthly:1,quarterly:3,halfyearly:6,yearly:12}[repeat],out=[];
+for(let m=0;m<12;m+=step){let key=year+'-'+String(m+1).padStart(2,'0')+'-01';out.push({key,label:repeat==='monthly'?fmt(key,{month:'short'}):repeat==='quarterly'?'Q'+(m/3+1):repeat==='halfyearly'?'H'+(m/6+1):String(year)})}
+return out;
+}
+function shiftCleaningYear(n){cleaningYear=Math.max(cleaningStartYear,cleaningYear+n);render()}
+function resetCleaningYear(){cleaningYear=Math.max(cleaningStartYear,parse(today()).getFullYear());render()}
+function togglePlanTask(id,key,box){
+let t=data.tasks.find(x=>x.id===id);if(!t)return;t.completed??={};t.completed[key]=box.checked;save();
+let section=box.closest('.plansection');if(section){let count=section.querySelector('[data-count]');if(count)count.textContent=section.querySelectorAll('input:checked').length+' / '+section.querySelectorAll('input').length+' erledigt'}
+}
+function cleaningMatrix(){
+let groups=[['weekly','Wöchentlich'],['fortnightly','Alle 2 Wochen'],['monthly','Monatlich'],['quarterly','Vierteljährlich'],['halfyearly','Halbjährlich'],['yearly','Jährlich']];
+let out='<section class="card planhead"><div class="cardhead"><div><div class="eyebrow">Jahresübersicht · ab '+cleaningStartYear+'</div><h2>Haushaltsplan '+cleaningYear+'</h2></div><div class="listactions"><button onclick="shiftCleaningYear(-1)">‹</button><button onclick="resetCleaningYear()">Aktueller Plan</button><button onclick="shiftCleaningYear(1)">›</button></div></div><p class="muted">Hake Aufgaben im jeweiligen Zeitraum ab. Die Kästchen stehen für Zeiträume ohne festen Wochentag. Die Wochenübersicht verwendet Kalenderwochen.</p></section>';
+for(let [repeat,label] of groups){
+let tasks=data.tasks.filter(t=>t.periodPlan&&t.repeat===repeat),periods=planPeriods(repeat,cleaningYear);
+let done=tasks.reduce((n,t)=>n+periods.filter(p=>!!t.completed?.[p.key]).length,0);
+out+='<section class="card plansection" '+(repeat==='weekly'?'id="weeklyCleaningMatrix"':'')+'><div class="cardhead"><h2>'+label+'</h2><span class="pill" data-count>'+done+' / '+tasks.length*periods.length+' erledigt</span></div><div class="planscroll"><table class="plantable"><thead><tr><th>Aufgabe</th>'+periods.map((p,i)=>'<th '+(repeat==='weekly'?'data-week="'+(i+1)+'" ':'')+(repeat==='weekly'&&cleaningYear===isoWeek(today()).year&&i+1===isoWeek(today()).week?'class="activeweek"':'')+'>'+esc(p.label)+'</th>').join('')+'</tr></thead><tbody>'+tasks.map(t=>'<tr><td><button class="link planname" onclick="editPlanTask(\''+t.id+'\')">'+esc(t.name)+'</button>'+(t.section?'<small>'+esc(t.section)+'</small>':'')+'</td>'+periods.map(p=>'<td><input type="checkbox" aria-label="'+esc(t.name)+' '+esc(p.label)+'" '+(t.completed?.[p.key]?'checked':'')+' onchange="togglePlanTask(\''+t.id+'\',\''+p.key+'\',this)"></td>').join('')+'</tr>').join('')+'</tbody></table></div></section>';
+}
+return out;
+}
+function editPlanTask(id){
+let t=data.tasks.find(x=>x.id===id);if(!t)return;
+$('modalTitle').textContent='Haushaltsaufgabe bearbeiten';
+$('fields').innerHTML=field('Aufgabe','name','text',t.name,'maxlength="100"')+fieldOptionalSection(t.section)+'<button type="button" class="danger" id="removePlan">Aufgabe löschen</button>';
+$('removePlan').onclick=()=>{if(confirm('Diese Haushaltsaufgabe mit allen Häkchen löschen?')){data.tasks=data.tasks.filter(x=>x.id!==id);save();$('modal').close();render()}};
+submitAction=v=>{t.name=String(v.get('name'));t.section=String(v.get('section')||'');save();$('modal').close();render()};
+$('modal').showModal();
+}
+function addPlanTask(){
+$('modalTitle').textContent='Haushaltsaufgabe hinzufügen';
+$('fields').innerHTML=field('Aufgabe','name','text','','maxlength="100"')+fieldOptionalSection('')+selectField('Rhythmus','repeat',{weekly:'Wöchentlich',fortnightly:'Alle 2 Wochen',monthly:'Monatlich',quarterly:'Vierteljährlich',halfyearly:'Halbjährlich',yearly:'Jährlich'},'weekly');
+submitAction=v=>{let repeat=v.get('repeat'),year=cleaningYear,first=year+'-01-01';data.tasks.push({id:uid(),name:String(v.get('name')),section:String(v.get('section')||''),type:'Putzplan',repeat,periodPlan:true,date:repeat==='weekly'?monday(year+'-01-04'):repeat==='fortnightly'?fortnightStart(monday(year+'-01-04')):first,completed:{}});save();$('modal').close();render()};
+$('modal').showModal();
+}
+function fieldOptionalSection(s){return '<label class="field">Bereich (optional)<input name="section" value="'+esc(s||'')+'" maxlength="60"></label>'}
+function nextCleaning(t){if(t.repeat==='none')return t.done?null:t.date;let d=t.date>today()?t.date:today();for(let i=0;i<400;i++,d=plus(d,1)){if(occurs(t,d)&&!taskDone(t,d))return d}return null}
+function cleanOverview(){
+let routines=data.tasks.filter(t=>t.type==='Putzplan'&&!t.periodPlan).map(t=>({t,next:nextCleaning(t)})).sort((a,b)=>(a.next||'9999').localeCompare(b.next||'9999'));
+if(!routines.length)return currentCleaningWeek()+cleaningMatrix();
+let upcoming=[];
+for(let i=1;i<=14;i++){let d=plus(today(),i);let tasks=routines.filter(({t})=>occurs(t,d)&&!taskDone(t,d));if(tasks.length)upcoming.push('<div class="item"><div class="name"><b>'+fmt(d,{weekday:'short',day:'numeric',month:'short'})+'</b><div class="muted">'+tasks.map(({t})=>esc(t.name)).join(' · ')+'</div></div><span class="pill">'+tasks.length+'</span></div>')}
+let list=routines.map(({t,next})=>'<div class="item"><div class="name"><b>'+esc(t.name)+'</b><div class="muted">'+repeatNames[t.repeat]+' · '+(next?'Nächster Termin: '+fmt(next):'Kein offener Termin')+'</div></div><button class="link" onclick="edit(\'task\',\''+t.id+'\')">Ändern</button></div>').join('');
+return currentCleaningWeek()+cleaningMatrix()+'<div class="grid">'+card('Weitere Haushaltsaufgaben',list||empty('Keine weiteren Aufgaben.'),'',true)+card('Nächste 14 Tage',upcoming.join('')||empty('Keine weiteren Haushaltsaufgaben geplant.'),'',true)+'</div>';
+}
+function render(){
+$('nav').innerHTML=pages.map(([p,i])=>'<button class="'+(page===p?'active':'')+'" onclick="go(\''+p+'\')"><span class="navicon">'+i+'</span>'+p+'</button>').join('');
+let d=today(),w=weights().at(-1),n=data.habits.filter(h=>checked(h.id,d)).length,pct=data.habits.length?Math.round(n/data.habits.length*100):0;
+let html='';
+if(page==='Heute'){
+html=pageHeader('Guten Tag! ',fmt(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'}),btn('+ Aufgabe',"edit('task')"));
+html+='<div class="hero"><div><div class="eyebrow">Dein Tagesfortschritt</div><h2>'+n+' von '+data.habits.length+' Gewohnheiten</h2><p class="sub">Schritt für Schritt durch deinen Tag.</p></div><div class="ring" style="background:conic-gradient(#287764 '+pct+'%,#bdcfb2 0)"><span>'+pct+'%</span></div></div>'+weekView()+'<div class="grid">';
+html+=card('Gewicht', '<div class="weightsummary"><div><div class="value">'+(w?num(w.value)+' kg':'—')+'</div><div class="muted">'+(w?'Zuletzt am '+fmt(w.date):'Noch kein Eintrag')+'</div></div>'+weightWeekBadge()+'</div>'+chart(),'<button class="link" onclick="editWeekWeight(today())">+ Eintragen</button>');
+html+=card('Aufgaben diese Woche',weeklyTaskRows('To-do'),'<div class="listactions"><button class="link" onclick="toggleOverviewDone()" aria-pressed="'+overviewShowDone+'">'+(overviewShowDone?'Erledigte ausblenden':'Erledigte anzeigen')+'</button><button class="link" onclick="edit(\'task\')">+ Hinzufügen</button></div>');
+html+=card('Haushaltsplan',weeklyTaskRows('Putzplan'),link('Zum Haushaltsplan','Haushaltsplan'),true)+'</div>';
+}
+if(page==='Gewicht'){html=weightPage()}
+if(page==='Gewohnheiten'){html=pageHeader('Gewohnheiten','Deine Jahreszahlen und der Verlauf nach Kalenderwochen.',btn('+ Gewohnheit',"edit('habit')"))+habitYearView()+'<div style="height:16px"></div>'+card('Heute',habitRows(today()))}
+if(page==='Aufgaben'){html=pageHeader('Aufgaben','Deine persönlichen To-dos und Termine.',btn('+ Aufgabe',"edit('task')"))+card('Deine Aufgaben',data.tasks.filter(t=>t.type==='To-do').sort((a,b)=>a.date.localeCompare(b.date)).map(t=>'<div class="item"><div class="name"><b>'+esc(t.name)+'</b><div class="muted">'+fmt(t.date)+' · '+repeatNames[t.repeat]+'</div></div><button class="link" onclick="edit(\'task\',\''+t.id+'\')">Ändern</button></div>').join('')||empty('Noch keine Aufgaben angelegt.'))}
+if(page==='Haushaltsplan'){html=pageHeader('Haushaltsplan','Deine Haushaltsaufgaben nach Rhythmus.',btn('+ Haushaltsaufgabe',"addPlanTask()"))+cleanOverview()}
+if(page==='Jahresziele'){html=pageHeader('Jahresziele','Jahresziele und Zwischenziele mit Termin.',btn('+ Jahresziel',"edit('goal')"))+card('Deine Jahresziele',goalRows())}
+if(page==='Kalender'){html=calendar()}
+if(page==='Daten'){html=pageHeader('Daten & Einstellungen','Verwalte deine gespeicherten Daten.')+card('Datensicherung','<p>Exportiere regelmäßig eine Sicherung deiner Einträge.</p><p class="muted" id="exportReminder" role="status"></p><div class="tabs"><button class="primary" onclick="exportData()">JSON exportieren</button><button onclick="$(\'import\').click()">Importieren</button></div>')+backupCard()+card('Daten löschen','<p>Du kannst alle Einträge löschen und mit einem leeren Dashboard starten.</p><button class="danger" onclick="clearData()">Alle Daten löschen</button>')}
+$('main').innerHTML=html;updateExportLabel();
+}
+function calendar(){let first=month+'-01',base=plus(first,-((parse(first).getDay()+6)%7)),days=Array.from({length:42},(_,i)=>plus(base,i));return pageHeader('Kalender','Aufgaben, Haushaltsplan und Zieltermine.')+'<section class="card"><div class="cardhead"><button onclick="shiftMonth(-1)">‹</button><h2>'+fmt(first,{month:'long',year:'numeric'})+'</h2><button onclick="shiftMonth(1)">›</button></div><div class="calendar">'+['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>'<div class="weekday">'+x+'</div>').join('')+days.map(d=>'<button class="day '+(d===today()?'today':'')+'" onclick="selectDay(\''+d+'\')"><b>'+parse(d).getDate()+'</b>'+data.tasks.filter(t=>occurs(t,d)).map(t=>'<small>'+esc(t.name)+'</small>').join('')+data.goals.filter(g=>g.date===d).map(g=>'<small>◎ '+esc(g.name)+'</small>').join('')+'</button>').join('')+'</div></section><div style="height:16px"></div>'+card(fmt(selected),taskRows(selected)+data.goals.filter(g=>g.date===selected).map(g=>'<div class="item">◎ '+esc(g.name)+'</div>').join(''),'<button class="link" onclick="edit(\'task\',null,selected)">+ Aufgabe</button>')}
+function shiftMonth(n){let d=parse(month+'-01');d.setMonth(d.getMonth()+n);month=dateKey(d).slice(0,7);selected=month+'-01';render()}
+function selectDay(d){selected=d;month=d.slice(0,7);render()}
+const repeatNames={none:'Einmalig',daily:'Täglich',weekly:'Wöchentlich',fortnightly:'Alle 2 Wochen',monthly:'Monatlich',quarterly:'Vierteljährlich',halfyearly:'Halbjährlich',yearly:'Jährlich'};
+function field(label,key,type,value,extra=''){return '<label class="field">'+label+'<input name="'+key+'" type="'+type+'" value="'+esc(value)+'" '+extra+' required></label>'}
+function selectField(label,key,options,value){return '<label class="field">'+label+'<select name="'+key+'">'+Object.entries(options).map(([v,n])=>'<option value="'+v+'" '+(v===value?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'}
+function edit(kind,id=null,day=null,type=null){
+let collection=kind==='habit'?data.habits:kind==='task'?data.tasks:kind==='goal'?data.goals:data.weights;
+let entry=collection.find(x=>kind==='weight'?x.date===id:x.id===id);
+let e=entry||{}, titles={habit:'Gewohnheit',task:'Aufgabe',goal:'Ziel',weight:'Gewicht'};
+$('modalTitle').textContent=titles[kind]+(entry?' bearbeiten':' hinzufügen');
+let f='';
+if(kind!=='weight')f+=field('Name','name','text',e.name||'','maxlength="100"');
+if(kind==='weight'||kind==='goal')f+=field(kind==='weight'?'Gewicht in kg':'Zielwert','value','number',e.value??'','min="0.1" max="1000000" step="0.1"');
+if(kind!=='habit')f+=field('Datum','date','date',e.date||day||today());
+if(kind==='task'){f+=selectField('Wiederholung','repeat',repeatNames,e.repeat||'none')}
+if(kind==='goal')f+=field('Einheit','unit','text',e.unit||'kg','maxlength="20"');
+$('fields').innerHTML=f+(entry?'<button type="button" class="danger" id="removeEntry">Eintrag löschen</button>':'');
+if(entry)$('removeEntry').onclick=()=>{if(confirm('Diesen Eintrag löschen?')){collection.splice(collection.indexOf(entry),1);save();$('modal').close();render()}};
+submitAction=values=>{
+let obj=Object.fromEntries(values.entries());
+if('value' in obj)obj.value=Number(obj.value);
+if(kind==='task')obj.type=e.type||type||'To-do';
+if(kind==='weight'){
+let duplicate=data.weights.find(x=>x.date===obj.date&&x!==entry);
+if(duplicate){Object.assign(duplicate,obj);if(entry)collection.splice(collection.indexOf(entry),1)}
+else if(entry)Object.assign(entry,obj);else collection.push(obj);
+}else if(entry)Object.assign(entry,obj);
+else collection.push({...obj,id:uid(),...(kind==='task'?{done:false,completed:{}}:{})});
+if(kind==='weight'&&!data.weightPlan){delete data.weightPlan;initializeWeightPlan()}
+save();render();$('modal').close();
+};
+$('modal').showModal();
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();submitAction(new FormData(e.target))});
+function exportData(){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=url;a.download='mein-jahr-'+today()+'.json';a.click();markExportStarted();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function clearData(){if(confirm('Alle gespeicherten Einträge löschen? Exportiere vorher bei Bedarf eine Sicherung.')){data={habits:[],checks:{},weights:[],tasks:[],goals:[],weightPlan:null,cleaningSeedVersion:2,cleaningStartYear,monthlyCoffeeAdded:true,habitPresetVersion:1};save();render()}}
+$('import').addEventListener('change',async e=>{try{let obj=JSON.parse(await e.target.files[0].text());let validDate=s=>typeof s==='string'&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(s)&&!isNaN(parse(s));if(!Array.isArray(obj.habits)||!Array.isArray(obj.weights)||!Array.isArray(obj.tasks)||!Array.isArray(obj.goals)||!obj.checks||!obj.habits.every(h=>typeof h.id==='string'&&typeof h.name==='string')||!obj.weights.every(w=>validDate(w.date)&&Number.isFinite(w.value))||!obj.tasks.every(t=>typeof t.id==='string'&&typeof t.name==='string'&&validDate(t.date)&&t.repeat in repeatNames&&['To-do','Putzplan'].includes(t.type))||!obj.goals.every(g=>typeof g.id==='string'&&typeof g.name==='string'&&validDate(g.date)&&Number.isFinite(g.value)))throw Error();if(confirm('Aktuelle Daten durch diese Sicherung ersetzen?')){data=obj;initializeWeightPlan();updateCleaningFortnightly();save();render()}}catch{alert('Die Datei ist keine gültige Mein-Jahr-Sicherung.')}finally{e.target.value=''}});
+initializeWeightPlan();
+seedCleaningPlan();
+updateCleaningPlanV2();
+updateCleaningFortnightly();
+setCleaningStartYear();
+addMonthlyCoffeeCleaning();
+applyHabitPreset();
+render();
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+refreshExportWarning();
+Object.assign(window, {$,today,go,edit,habitToggle,toggleTask,shiftMonth,selectDay,moveWeek,resetWeek,editWeekWeight,editWeightPlan,editWeeklyTarget,shiftCleaningYear,resetCleaningYear,togglePlanTask,editPlanTask,addPlanTask,jumpCleaningWeek,toggleOverviewDone,toggleOverviewTask,shiftHabitYear,resetHabitYear,toggleHabitSeries,render,exportData,clearData,restoreLocalBackup,exportLocalBackup});Object.defineProperty(window,"selected",{get:()=>selected});
+})();</script>
+</body>
+</html>
